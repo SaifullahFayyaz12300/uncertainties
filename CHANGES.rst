@@ -28,6 +28,10 @@ Changes:
 
 Fixes:
 
+- Fixed ``ufloat_fromstr()`` silently dropping a factored exponent such as
+  ``"(1.23(4))e3"`` (which returned ``1.23+/-0.04`` instead of
+  ``1230+/-40``); the exponent now applies to parenthesis-uncertainty
+  notation as it already did to the ``"+/-"`` notation.
 - Previously standard `UFloat` arithmetic operations were causing a flood of warnings to
   propagate up to the user's context. This bug arose because of deprecation warnings
   inserted into the `error_components()` function and `derivatives` properties intended

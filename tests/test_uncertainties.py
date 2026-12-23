@@ -92,6 +92,12 @@ ufloat_from_str_cases = [
     ("14.(15)", 14, 15),
     # Global exponent:
     ("(3.141+/-0.001)E+02", 314.1, 0.1),
+    # Global exponent with parenthesis uncertainty:
+    ("(1.23(4))e3", 1230.0, 40.0),
+    ("(1.23(4))×10³", 1230.0, 40.0),
+    ("(-1.23(4))e-3", -0.00123, 0.00004),
+    ("(1.23)e3", 1230.0, 10.0),
+    ("(1.23(4)e2)e3", 123000.0, 4000.0),
     ## Pretty-print notation:
     # ± sign, global exponent (not pretty-printed):
     ("(3.141±0.001)E+02", 314.1, 0.1),

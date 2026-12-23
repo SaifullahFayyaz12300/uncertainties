@@ -282,7 +282,8 @@ def str_to_number_with_uncert(representation):
     else:
         # Form with error parentheses or no uncertainty:
         try:
-            parsed_value = parse_error_in_parentheses(representation)
+            value, uncert = parse_error_in_parentheses(representation)
+            parsed_value = (value * factor, uncert * factor)
         except NotParenUncert:
             raise ValueError(cannot_parse_ufloat_msg_pat % representation)
 
